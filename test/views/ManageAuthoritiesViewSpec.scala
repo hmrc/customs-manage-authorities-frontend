@@ -117,7 +117,7 @@ class ManageAuthoritiesViewSpec extends SpecBase with BeforeAndAfterAll {
     "retain GB and EU downloads when both are available" in {
       val doc = render(true, Some(csvUrl), Some("https://example.com/eu.csv"), "en")
       doc.select("#gb-csv-authority-link").text mustBe "GB authorities (CSV)"
-      doc.select("#xi-csv-authority-link").text mustBe "EU authorities (CSV)"
+      doc.select("#xi-csv-authority-link").text mustBe "Northern Ireland authorities (CSV)"
       doc.select("#xi-csv-authority-link").attr("href") mustBe "https://example.com/eu.csv"
     }
 
@@ -125,7 +125,7 @@ class ManageAuthoritiesViewSpec extends SpecBase with BeforeAndAfterAll {
       val doc = render(false, None, Some(csvUrl), "cy")
       doc.select("#notification-panel").size mustBe 1
       doc.select("#gb-csv-authority-link").size mustBe 0
-      doc.select("#xi-csv-authority-link").text mustBe "Awdurdodau yn yr UE (CSV)"
+      doc.select("#xi-csv-authority-link").text mustBe "Awdurdodau yng Ngogledd Iwerddon (CSV)"
       doc.select("#xi-csv-authority-link").attr("href") mustBe csvUrl
     }
   }
